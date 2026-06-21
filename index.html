@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width:100%; height:100%;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-family:'Inter',sans-serif;
+}
+
+/* ══ PAGE 1: COUNTDOWN ══ */
+#pg1 {
+  position:relative; z-index:10;
+  width:100vw; height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+/* with-days layout */
+#withDays {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100vw;
+  padding:0 1vw;
+}
+
+/* no-days layout */
+#noDays {
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:100vw;
+  padding:0 2vw;
+}
+
+.unit { display:flex; align-items:center; justify-content:center; }
+
+.d4 {
+  font-family:'Inter',sans-serif; font-weight:900;
+  font-size: min(16vw, 34vh);
+  color:#fff; line-height:1;
+  width: min(9.5vw, 20vh);
+  text-align:center; letter-spacing:-.02em;
+}
+.d3 {
+  font-family:'Inter',sans-serif; font-weight:900;
+  font-size: min(22vw, 40vh);
+  color:#fff; line-height:1;
+  width: min(12.5vw, 23vh);
+  text-align:center; letter-spacing:-.02em;
+}
+.d4.pop, .d3.pop { animation:pop .15s ease; }
+@keyframes pop {
+  0%{transform:scaleY(1);opacity:1}
+  40%{transform:scaleY(.5);opacity:.15}
+  100%{transform:scaleY(1);opacity:1}
+}
+
+.col4 {
+  font-family:'Inter',sans-serif; font-weight:900;
+  font-size: min(13vw, 28vh); color:#fff; line-height:1;
+  width: min(4.5vw, 9vh); text-align:center;
+  animation:blink 1s step-end infinite;
+  margin-bottom: min(1vw, 2vh);
+}
+.col3 {
+  font-family:'Inter',sans-serif; font-weight:900;
+  font-size: min(19vw, 35vh); color:#fff; line-height:1;
+  width: min(6vw, 11vh); text-align:center;
+  animation:blink 1s step-end infinite;
+  margin-bottom: min(1.5vw, 2.5vh);
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.12}}
+
+.labels {
+  display:flex; justify-content:center; align-items:center;
+  width:100vw; padding:0 1vw;
+  margin-top: min(1.5vw, 2vh);
+}
+.lbl {
+  font-family:'Inter',sans-serif; font-weight:800;
+  font-size: min(2.2vw, 1.4rem);
+  color:rgba(255,255,255,.3);
+  letter-spacing:.2em; text-transform:uppercase; text-align:center;
+}
+.lbl-gap { flex-shrink:0; }
+
+/* ══ PAGE 2: BIRTHDAY ══ */
+#pg2 {
+  position:fixed; inset:0; z-index:20;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  text-align:center;
+  padding:2rem;
+}
+
+/* exactly like TikTok video — small elegant one-liner */
+.hb-line {
+  font-family:'Oswald', sans-serif;
+  font-size: 7.5vw;
+  color:#fff;
+  font-weight:700;
+  letter-spacing:.04em;
+  white-space:nowrap;
+  text-transform:uppercase;
+  opacity:0;
+  animation: fadeSlide 1.2s cubic-bezier(.22,1,.36,1) forwards .3s;
+  text-shadow:
+    0 0 30px rgba(255,255,255,.7),
+    0 0 70px rgba(255,255,255,.3);
+}
+@keyframes fadeSlide{
+  from{opacity:0; transform:translateY(18px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+/* CLICK HERE BUTTON */
+.click-btn {
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  display:inline-block;
+  padding: .65rem 2.4rem;
+  border: 1.5px solid rgba(255,255,255,.5);
+  border-radius: 50px;
+  color: rgba(255,255,255,.85);
+  font-family:'Inter',sans-serif;
+  font-size: clamp(.75rem, 2vw, .95rem);
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  cursor:pointer;
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(4px);
+  opacity:0;
+  animation: fadeSlide 1s ease forwards 1.2s;
+  transition: background .3s, border-color .3s, transform .2s;
+  text-decoration:none;
+}
+.click-btn:hover {
+  background: rgba(255,255,255,.14);
+  border-color: #fff;
+  transform: scale(1.04);
+}
+.click-btn:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COUNTDOWN -->
+<div id="pg1">
+
+  <div id="withDays">
+    <div class="unit">
+      <span class="d4" id="D1">0</span>
+      <span class="d4" id="D2">0</span>
+    </div>
+    <span class="col4">:</span>
+    <div class="unit">
+      <span class="d4" id="H1">0</span>
+      <span class="d4" id="H2">0</span>
+    </div>
+    <span class="col4">:</span>
+    <div class="unit">
+      <span class="d4" id="M1">0</span>
+      <span class="d4" id="M2">0</span>
+    </div>
+    <span class="col4">:</span>
+    <div class="unit">
+      <span class="d4" id="S1">0</span>
+      <span class="d4" id="S2">0</span>
+    </div>
+  </div>
+
+  <div id="noDays">
+    <div class="unit">
+      <span class="d3" id="h1">0</span>
+      <span class="d3" id="h2">0</span>
+    </div>
+    <span class="col3">:</span>
+    <div class="unit">
+      <span class="d3" id="m1">0</span>
+      <span class="d3" id="m2">0</span>
+    </div>
+    <span class="col3">:</span>
+    <div class="unit">
+      <span class="d3" id="s1">0</span>
+      <span class="d3" id="s2">0</span>
+    </div>
+  </div>
+
+  <div class="labels" id="lblWith">
+    <span class="lbl" style="width:min(19vw,40vh)">দিন</span>
+    <span class="lbl-gap" style="width:min(4.5vw,9vh)"></span>
+    <span class="lbl" style="width:min(19vw,40vh)">ঘণ্টা</span>
+    <span class="lbl-gap" style="width:min(4.5vw,9vh)"></span>
+    <span class="lbl" style="width:min(19vw,40vh)">মিনিট</span>
+    <span class="lbl-gap" style="width:min(4.5vw,9vh)"></span>
+    <span class="lbl" style="width:min(19vw,40vh)">সেকেন্ড</span>
+  </div>
+
+  <div class="labels" id="lblNo" style="display:none">
+    <span class="lbl" style="width:min(25vw,46vh)">ঘণ্টা</span>
+    <span class="lbl-gap" style="width:min(6vw,11vh)"></span>
+    <span class="lbl" style="width:min(25vw,46vh)">মিনিট</span>
+    <span class="lbl-gap" style="width:min(6vw,11vh)"></span>
+    <span class="lbl" style="width:min(25vw,46vh)">সেকেন্ড</span>
+  </div>
+
+</div>
+
+<!-- PAGE 2: BIRTHDAY -->
+<div id="pg2">
+  <p class="hb-line">Happy Birthday Mashrafi... 🎂❤️</p>
+  <!-- REPLACE the href below with your birthday website URL -->
+  <a class="click-btn" href="https://mashrafi-brithday.vercel.app" target="_blank">Click here</a>
+</div>
+
+<script>
+const TARGET = new Date('2026-06-22T00:00:00');
+let usingDays = true;
+
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function setD(id, ch){
+  const el = document.getElementById(id);
+  if(!el || el.textContent === ch) return;
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+  el.textContent = ch;
+}
+
+function tick(){
+  const now  = new Date();
+  const diff = TARGET - now;
+  if(diff <= 0){ showBd(); return; }
+
+  const totalSec = Math.floor(diff / 1000);
+  const days  = Math.floor(totalSec / (60*60*24));
+  const hours = Math.floor((totalSec % (60*60*24)) / (60*60));
+  const mins  = Math.floor((totalSec % (60*60)) / 60);
+  const secs  = totalSec % 60;
+
+  if(days === 0 && usingDays){
+    usingDays = false;
+    document.getElementById('withDays').style.display = 'none';
+    document.getElementById('noDays').style.display   = 'flex';
+    document.getElementById('lblWith').style.display  = 'none';
+    document.getElementById('lblNo').style.display    = 'flex';
+  }
+
+  if(usingDays){
+    const dd = pad(days);
+    setD('D1',dd[0]); setD('D2',dd[1]);
+    setD('H1',pad(hours)[0]); setD('H2',pad(hours)[1]);
+    setD('M1',pad(mins)[0]);  setD('M2',pad(mins)[1]);
+    setD('S1',pad(secs)[0]);  setD('S2',pad(secs)[1]);
+  } else {
+    setD('h1',pad(hours)[0]); setD('h2',pad(hours)[1]);
+    setD('m1',pad(mins)[0]);  setD('m2',pad(mins)[1]);
+    setD('s1',pad(secs)[0]);  setD('s2',pad(secs)[1]);
+  }
+}
+
+tick();
+const ti = setInterval(tick, 1000);
+
+let shown = false;
+function showBd(){
+  if(shown) return;
+  shown = true;
+  clearInterval(ti);
+  document.getElementById('pg1').style.display = 'none';
+  document.getElementById('pg2').style.display = 'flex';
+  setTimeout(fitText, 50);
+}
+
+// TEST — uncomment to preview birthday screen instantly
+// setTimeout(showBd, 2000);
+
+// AUTO FIT — keeps hb-line on one line always
+function fitText(){
+  const el = document.querySelector('.hb-line');
+  if(!el) return;
+  let size = window.innerWidth * 0.075;
+  el.style.fontSize = size + 'px';
+  while(el.scrollWidth > window.innerWidth * 0.97 && size > 10){
+    size -= 0.3;
+    el.style.fontSize = size + 'px';
+  }
+}
+window.addEventListener('resize', fitText);
+// run after birthday shows
+const _origShowBd = showBd;
+
+</script>
+</body>
+</html>
